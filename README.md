@@ -1,61 +1,33 @@
-# dssp
+# DSSP
 
-`dssp` packages DSSP for TAFFISH.
+DSSP assigns protein secondary structure from atomic coordinates in PDB or mmCIF files.
 
-Package identity:
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `dssp`
-- command: `taf-dssp`
-- kind: `tool`
-- version: `4.6.1-r1`
-- license: Apache-2.0
-- upstream: <https://github.com/PDB-REDO/dssp>
+**TAFFISH Tool** · `dssp` · `4.6.1-r1` · [Upstream](https://pdb-redo.eu/dssp) · [TAFFISH Hub](https://taffish.github.io/en/apps/dssp/4.6.1-r1/)
 
-## What This App Packages
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-DSSP assigns secondary structure from atomic coordinates. The packaged
-upstream executable is `mkdssp`, the command-line program that calculates DSSP
-annotations from PDB or mmCIF input. DSSP does not predict secondary structure.
+## Installation
 
-This app builds DSSP from the upstream `v4.6.1` Git tag. The GitHub Releases
-page currently lists `v4.5.8` as the newest published release entry, but the
-repository has newer stable tags, including `v4.6.1`; this package follows the
-tag-based upstream policy used by TAFFISH Hub.
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-## Scope
+Container platforms: `linux/amd64`, `linux/arm64`.
 
-This app supports:
+```sh
+taf update
+taf install dssp 4.6.1-r1
+```
 
-- `mkdssp` CLI execution.
-- PDB and mmCIF input, including gzip-compressed input files.
-- Default annotated mmCIF output with DSSP categories.
-- Legacy fixed-column DSSP output with `--output-format=dssp`.
-- Optional accessibility calculation in mmCIF output with
-  `--calculate-accessibility`.
-- Custom compound and dictionary paths through upstream options such as
-  `--components`, `--extra-compounds`, and `--mmcif-dictionary`.
+## Quick Start
 
-This app does not include the optional Python module. Upstream documents that
-module as an opt-in CMake build mode; this TAFFISH app focuses on the CLI
-runtime used by workflows.
+Provide atomic coordinates in `input.cif` and choose a separate `output.dssp.cif` path.
 
-## Container Contents
+```sh
+taf-dssp-v4.6.1-r1 mkdssp input.cif output.dssp.cif
+```
 
-- `mkdssp`: DSSP 4.6.1 command-line executable.
-- `/opt/dssp/share/libcifpp/mmcif_pdbx.dic`: installed mmCIF dictionary from
-  the bundled libcifpp build.
-- `/opt/dssp/share/libcifpp/dssp-extension.dic`: DSSP dictionary extension.
-- `/opt/dssp/share/libcifpp/components.cif`: wwPDB Chemical Component
-  Dictionary snapshot required by libcifpp compound lookup. It is built from a
-  checksum-verified `components.cif.gz` source snapshot and stored uncompressed
-  because this is the reliable runtime format for libcifpp compound lookup.
-- `/opt/dssp/share/doc/dssp`: upstream README, changelog, manual, and source
-  build marker.
-- `/opt/dssp/share/testdata`: small upstream fixtures used by smoke tests.
-
-The image builds `libmcfp` v1.4.2 and `libcifpp` v10.0.2 through the upstream
-CMake CPM configuration. The runtime keeps the installed dictionaries and CCD
-component table required for normal offline `mkdssp` execution.
+Check `output.dssp.cif` for secondary structure annotations in mmCIF categories such as `_struct_conf`.
 
 ## Usage
 
@@ -97,7 +69,7 @@ Use an explicit dictionary path:
 taf-dssp mkdssp --mmcif-dictionary /path/to/mmcif_pdbx.dic input.cif output.cif
 ```
 
-## Command Mode
+### Command Mode
 
 `taf-dssp` uses the standard TAFFISH tool-app command mode. Use the explicit
 upstream command form for normal data runs:
@@ -113,7 +85,17 @@ upstream arguments.
 Automatic command mode is enabled for the container runtime. For example,
 `taf-dssp mkdssp --version` runs the packaged upstream command explicitly.
 
-## Inputs
+### TAFFISH help
+
+```sh
+taf-dssp-v4.6.1-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/dssp/4.6.1-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Inputs
 
 | Input | Meaning | Notes |
 | --- | --- | --- |
@@ -126,7 +108,7 @@ When reading legacy PDB input, mkdssp may first report that the file is not an
 mmCIF file before falling back to PDB parsing. Treat the command exit status and
 the requested output file as the success criteria.
 
-## Outputs
+### Outputs
 
 By default DSSP writes annotated mmCIF output. The output includes secondary
 structure annotations in mmCIF categories such as `_struct_conf`. Use
@@ -136,7 +118,83 @@ If no output file is provided, `mkdssp` writes output to stdout. If an output
 filename is provided, upstream chooses the format from the extension unless
 `--output-format` is set.
 
-## Resources and Platform
+## Technical Details
+
+Release: [v4.6.1-r1](https://github.com/taffish/dssp/tree/v4.6.1-r1) · [Package manifest](https://github.com/taffish/dssp/blob/42b95ab27b5b7290d9fdebbd3b0d79882f627b41/taffish.toml) · Image: `ghcr.io/taffish/dssp:4.6.1-r1`
+
+<details>
+<summary>Package overview</summary>
+
+`dssp` packages DSSP for TAFFISH.
+
+Package identity:
+
+- name: `dssp`
+- command: `taf-dssp`
+- kind: `tool`
+- version: `4.6.1-r1`
+- license: Apache-2.0
+- upstream: <https://github.com/PDB-REDO/dssp>
+
+</details>
+
+<details>
+<summary>What This App Packages</summary>
+
+DSSP assigns secondary structure from atomic coordinates. The packaged
+upstream executable is `mkdssp`, the command-line program that calculates DSSP
+annotations from PDB or mmCIF input. DSSP does not predict secondary structure.
+
+This app builds DSSP from the upstream `v4.6.1` Git tag. The GitHub Releases
+page currently lists `v4.5.8` as the newest published release entry, but the
+repository has newer stable tags, including `v4.6.1`; this package follows the
+tag-based upstream policy used by TAFFISH Hub.
+
+</details>
+
+<details>
+<summary>Scope</summary>
+
+This app supports:
+
+- `mkdssp` CLI execution.
+- PDB and mmCIF input, including gzip-compressed input files.
+- Default annotated mmCIF output with DSSP categories.
+- Legacy fixed-column DSSP output with `--output-format=dssp`.
+- Optional accessibility calculation in mmCIF output with
+  `--calculate-accessibility`.
+- Custom compound and dictionary paths through upstream options such as
+  `--components`, `--extra-compounds`, and `--mmcif-dictionary`.
+
+This app does not include the optional Python module. Upstream documents that
+module as an opt-in CMake build mode; this TAFFISH app focuses on the CLI
+runtime used by workflows.
+
+</details>
+
+<details>
+<summary>Container Contents</summary>
+
+- `mkdssp`: DSSP 4.6.1 command-line executable.
+- `/opt/dssp/share/libcifpp/mmcif_pdbx.dic`: installed mmCIF dictionary from
+  the bundled libcifpp build.
+- `/opt/dssp/share/libcifpp/dssp-extension.dic`: DSSP dictionary extension.
+- `/opt/dssp/share/libcifpp/components.cif`: wwPDB Chemical Component
+  Dictionary snapshot required by libcifpp compound lookup. It is built from a
+  checksum-verified `components.cif.gz` source snapshot and stored uncompressed
+  because this is the reliable runtime format for libcifpp compound lookup.
+- `/opt/dssp/share/doc/dssp`: upstream README, changelog, manual, and source
+  build marker.
+- `/opt/dssp/share/testdata`: small upstream fixtures used by smoke tests.
+
+The image builds `libmcfp` v1.4.2 and `libcifpp` v10.0.2 through the upstream
+CMake CPM configuration. The runtime keeps the installed dictionaries and CCD
+component table required for normal offline `mkdssp` execution.
+
+</details>
+
+<details>
+<summary>Resources and Platform</summary>
 
 No external DSSP databank is required to run `mkdssp` on user-provided
 structures. The image includes the wwPDB Chemical Component Dictionary file
@@ -148,7 +206,10 @@ This app is declared for native `linux/amd64` and `linux/arm64` builds. The
 image is source-built on Ubuntu 24.04 with a C++20 compiler and pinned upstream
 tags for the DSSP source plus its CMake-managed dependencies.
 
-## Boundaries
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 The optional Python module is not built. Use a dedicated Python environment or
 a future Python-focused app if that API is needed.
@@ -160,7 +221,10 @@ public DSSP databank from `pdb-redo.eu`.
 The upstream manual and smoke fixtures are retained, but the upstream CTest
 suite and Python tests are not shipped in the final runtime image.
 
-## Testing
+</details>
+
+<details>
+<summary>Testing</summary>
 
 The smoke test covers:
 
@@ -175,7 +239,13 @@ The smoke test covers:
 It does not replace full scientific validation on production structures,
 large PDB-scale batches, custom dictionaries, or the optional Python module.
 
+</details>
+
 ## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: BSD-2-Clause.
 
 TAFFISH app packaging: Apache-2.0.
 
@@ -193,3 +263,7 @@ Original DSSP algorithm citation:
 Kabsch W, Sander C. Dictionary of protein secondary structure: pattern
 recognition of hydrogen-bonded and geometrical features. Biopolymers.
 1983;22:2577-2637.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
