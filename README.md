@@ -8,6 +8,10 @@ DSSP assigns protein secondary structure from atomic coordinates in PDB or mmCIF
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+DSSP 4.6.1 provides `mkdssp` for assigning secondary structure from atomic coordinates. The wwPDB components dictionary is bundled. The optional Python module and precomputed DSSP databank are separate.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
